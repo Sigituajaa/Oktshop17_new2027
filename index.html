@@ -98,7 +98,7 @@
                     </div>
                 </div>
 
-                <!-- Sub-Tab Masuk vs Daftar (Khusus Admin / Daftar Reseller Baru) -->
+                <!-- Sub-Tab Masuk vs Daftar -->
                 <div class="flex rounded-xl bg-slate-50 border border-slate-200/80 p-1 mb-5">
                     <button type="button" id="tab-login-btn" onclick="switchAuthTab('login')" class="flex-1 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-xs transition">
                         Masuk (Login)
@@ -139,7 +139,7 @@
                     <div id="auth-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-medium"></div>
 
                     <!-- Box Notifikasi Khusus Akun Reseller Menunggu Aktivasi Admin -->
-                    <div id="auth-pending-box" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs space-y-2">
+                    <div id="auth-pending-box" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs space-y-2.5">
                         <div class="flex items-center gap-2 font-extrabold text-amber-800 text-sm">
                             <i class="fa-solid fa-hourglass-half text-amber-600"></i>
                             <span>Akun Reseller Menunggu Aktivasi Admin</span>
@@ -147,27 +147,37 @@
                         <p id="auth-pending-detail" class="leading-relaxed text-amber-800">
                             Pendaftaran akun reseller Anda sudah tercatat, namun belum diaktivasi oleh Admin Oktshop17. Silakan hubungi Admin untuk mengaktifkan akun Anda sebelum masuk ke dashboard reseller.
                         </p>
-                        <div class="pt-1 flex items-center justify-between text-[11px] font-semibold text-amber-700">
-                    <!-- Tombol Cepat Demo Login (Untuk Pengujian Instan - Akun Demo Sudah Aktif) -->
-                    <div class="mt-4 pt-4 border-t border-slate-100">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 text-center">Akses Cepat Demo (Sudah Aktif)</p>
-                        <div class="grid grid-cols-2 gap-2">
-                            <button type="button" onclick="quickDemoLogin('admin')" class="py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold border border-indigo-200 transition flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-user-shield"></i><span>Demo Admin</span>
-                            </button>
-                            <button type="button" onclick="quickDemoLogin('reseller')" class="py-2 px-3 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold border border-purple-200 transition flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-users"></i><span>Demo Reseller</span>
-                            </button>
+                        <div class="pt-1 flex items-center justify-between gap-2 text-[11px] font-semibold text-amber-800 border-t border-amber-200/70">
+                            <span id="auth-pending-wa">WA Admin: 0812-3456-7890</span>
+                            <button type="button" onclick="hideAuthNotices()" class="px-2.5 py-1 rounded-lg bg-amber-200/70 hover:bg-amber-200 text-amber-900 font-bold transition">Tutup</button>
                         </div>
                     </div>
 
-                    <div id="firebase-status-banner" class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] leading-relaxed">
-                        <div class="font-bold flex items-center gap-1.5 mb-0.5">
-                            <i class="fa-solid fa-circle-info text-amber-600"></i>
-                            <span>Siap Dihubungkan ke Google Firebase</span>
-                        </div>
-                        <p>Saat ini berjalan dengan Mode Demo Lokal. Tempel <code class="font-mono bg-amber-100 px-1 rounded">firebaseConfig</code> asli Anda di kode untuk mengaktifkan Cloud Firestore & Auth.</p>
+                    <button type="submit" id="auth-submit-btn" class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Masuk sebagai Admin</span>
+                    </button>
+                </form>
+
+                <!-- Tombol Cepat Demo Login -->
+                <div class="mt-4 pt-4 border-t border-slate-100">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 text-center">Akses Cepat Demo (Sudah Aktif)</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="quickDemoLogin('admin')" class="py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold border border-indigo-200 transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-user-shield"></i><span>Demo Admin</span>
+                        </button>
+                        <button type="button" onclick="quickDemoLogin('reseller')" class="py-2 px-3 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold border border-purple-200 transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-users"></i><span>Demo Reseller</span>
+                        </button>
                     </div>
+                </div>
+
+                <div id="firebase-status-banner" class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] leading-relaxed">
+                    <div class="font-bold flex items-center gap-1.5 mb-0.5">
+                        <i class="fa-solid fa-circle-info text-amber-600"></i>
+                        <span>Siap Dihubungkan ke Google Firebase</span>
+                    </div>
+                    <p>Saat ini berjalan dengan Mode Demo Lokal. Tempel <code class="font-mono bg-amber-100 px-1 rounded">firebaseConfig</code> asli Anda di kode untuk mengaktifkan Cloud Firestore & Auth.</p>
                 </div>
             </div>
         </div>
@@ -195,9 +205,7 @@
             </div>
 
             <!-- Navigation Menu Dinamis -->
-            <nav id="desktop-nav-container" class="flex-1 px-4 py-5 space-y-1 overflow-y-auto">
-                <!-- Diisi oleh JavaScript berdasarkan role Admin atau Reseller -->
-            </nav>
+            <nav id="desktop-nav-container" class="flex-1 px-4 py-5 space-y-1 overflow-y-auto"></nav>
 
             <!-- Sidebar Footer -->
             <div class="p-4 border-t border-slate-100 bg-slate-50/70 space-y-2.5">
@@ -253,9 +261,7 @@
                             <i class="fa-solid fa-xmark text-xl"></i>
                         </button>
                     </div>
-                    <nav id="mobile-drawer-nav-container" class="mt-4 space-y-1">
-                        <!-- Diisi oleh JavaScript berdasarkan role Admin atau Reseller -->
-                    </nav>
+                    <nav id="mobile-drawer-nav-container" class="mt-4 space-y-1"></nav>
                 </div>
                 <div class="pt-4 mt-4 border-t border-slate-100 space-y-2.5">
                     <div class="text-[11px] text-slate-500 truncate text-center font-medium" id="drawer-user-email">user@oktshop17.com</div>
@@ -283,10 +289,4 @@
                         <span>Export CSV</span>
                     </button>
                     <button onclick="confirmResetData()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 transition">
-                        <i class="fa-solid fa-rotate-left"></i>
-                        <span>Reset Data</span>
-                    </button>
-                </div>
-                <!-- Tombol Aksi Cepat Khusus Reseller -->
-                <div id="reseller-top-actions" class="hidden flex-wrap items-center gap-2">
-                    <button onclick="navigate('res_riwayat')" class="inline-flex items-center 
+      
